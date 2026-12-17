@@ -38,7 +38,6 @@ export default function EmployeeModal({
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
-
     setSaving(true)
     setError('')
 

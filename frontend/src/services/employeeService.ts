@@ -4,7 +4,6 @@ const API_URL = '/api/v1/employees'
 
 async function checkResponse(response: Response) {
   if (response.ok) return
-
   switch (response.status) {
     case 400:
       throw new Error('Please check your employee information.')
@@ -19,9 +18,7 @@ async function checkResponse(response: Response) {
 
 export async function getEmployees(): Promise<Employee[]> {
   const response = await fetch(API_URL)
-
   await checkResponse(response)
-
   return response.json()
 }
 
@@ -35,9 +32,7 @@ export async function createEmployee(
     },
     body: JSON.stringify(employee),
   })
-
   await checkResponse(response)
-
   return response.json()
 }
 
@@ -54,7 +49,6 @@ export async function updateEmployee(
   })
 
   await checkResponse(response)
-
   return response.json()
 }
 
@@ -62,6 +56,5 @@ export async function deleteEmployee(id: number): Promise<void> {
   const response = await fetch(`${API_URL}/${id}`, {
     method: 'DELETE',
   })
-
   await checkResponse(response)
 }
