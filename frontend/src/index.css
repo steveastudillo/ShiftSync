@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #ef102b;
+  --color-brand-hover: #ce0e25;
+}
+
+:root {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+
+  --background: #f6f7f9;
+  --surface: #ffffff;
+  --border: #e2e4e8;
+  --text: #18181b;
+  --secondary: #71717a;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0d0e10;
+  --surface: #151618;
+  --border: #303136;
+  --text: #ffffff;
+  --secondary: #a1a1aa;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button {
+  cursor: pointer;
+}
